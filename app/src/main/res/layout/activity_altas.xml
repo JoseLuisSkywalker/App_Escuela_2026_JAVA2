@@ -18,14 +18,5 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.275" />
 
-    <Button
-        android:id="@+id/button2"
-        android:layout_width="175dp"
-        android:layout_height="86dp"
-        android:layout_marginTop="36dp"
-        android:onClick="probarConexion"
-        android:text="Prueba"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

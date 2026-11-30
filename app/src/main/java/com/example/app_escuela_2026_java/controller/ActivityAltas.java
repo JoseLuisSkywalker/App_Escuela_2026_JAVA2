@@ -1,6 +1,7 @@
 package com.example.app_escuela_2026_java.controller;
 
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.os.Bundle;
@@ -28,6 +29,17 @@ public class ActivityAltas extends AppCompatActivity {
 
     public void agregarAlumno(View v){
 
+        if (checkSelfPermission("android.permission.ACCESS_LOCAL_NETWORK")
+                != PackageManager.PERMISSION_GRANTED) {
+
+            requestPermissions(
+                    new String[]{"android.permission.ACCESS_LOCAL_NETWORK"},
+                    100
+            );
+
+            return;
+        }
+
         AnalizadorJSON analizadorJSON = new AnalizadorJSON();
 
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -36,8 +48,8 @@ public class ActivityAltas extends AppCompatActivity {
 
         if (network != null && cm.getNetworkCapabilities(network) != null) {
 
-            //String url = "http://10.0.2.2:81/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_altas.php";
-            String url = "http://10.0.2.2:81/Prueba/prueba_post.php";
+            String url = "http://10.0.2.2:81/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_altas.php";
+
             String metodo = "POST";
             ArrayList<String> datos = new ArrayList<>();
 
@@ -88,33 +100,6 @@ public class ActivityAltas extends AppCompatActivity {
         }
     }
 
-    public void probarConexion(View v) {
 
-        new Thread(new Runnable() {
-
-            @Override
-            public void run() {
-
-                AnalizadorJSON analizadorJSON = new AnalizadorJSON();
-
-                String url = "http://10.0.2.2:81/Prueba/prueba.php";
-
-                JSONObject respuesta = analizadorJSON.peticionHTTP(url, "GET");
-
-                if (respuesta != null) {
-
-                    Log.i("PRUEBA_CONEXION", "Conexión exitosa: " + respuesta);
-
-                } else {
-
-                    Log.e("PRUEBA_CONEXION", "No fue posible establecer la conexión");
-
-                }
-
-            }
-
-        }).start();
-
-    }
 
 }

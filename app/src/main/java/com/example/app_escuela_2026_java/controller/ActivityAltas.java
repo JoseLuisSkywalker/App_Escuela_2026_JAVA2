@@ -29,16 +29,6 @@ public class ActivityAltas extends AppCompatActivity {
 
     public void agregarAlumno(View v){
 
-        if (checkSelfPermission("android.permission.ACCESS_LOCAL_NETWORK")
-                != PackageManager.PERMISSION_GRANTED) {
-
-            requestPermissions(
-                    new String[]{"android.permission.ACCESS_LOCAL_NETWORK"},
-                    100
-            );
-
-            return;
-        }
 
         AnalizadorJSON analizadorJSON = new AnalizadorJSON();
 
@@ -46,9 +36,13 @@ public class ActivityAltas extends AppCompatActivity {
 
         Network network = cm != null ? cm.getActiveNetwork() : null;
 
-        if (network != null && cm.getNetworkCapabilities(network) != null) {
+        if (network != null && cm.getNetworkCapabilities(network) != null
+                && cm.getNetworkCapabilities(network).hasCapability(
+                android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
 
-            String url = "http://10.0.2.2:81/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_altas.php";
+            //String url = "http://10.0.2.2:81/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_altas.php";
+
+            String url = "http://lordjoseluis.atwebpages.com/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_altas.php";
 
             String metodo = "POST";
             ArrayList<String> datos = new ArrayList<>();

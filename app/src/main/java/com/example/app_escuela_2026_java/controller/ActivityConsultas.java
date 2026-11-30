@@ -94,7 +94,7 @@ public class ActivityConsultas extends Activity {
 
 
         // Verificar permiso antes de consultar
-        verificarPermisoRed();
+        consultarAlumnos();
 
     }
 
@@ -103,23 +103,6 @@ public class ActivityConsultas extends Activity {
     // VERIFICAR PERMISO DE ACCESO A RED LOCAL
     // ==========================================
 
-    private void verificarPermisoRed() {
-
-        if (checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK)
-                != PackageManager.PERMISSION_GRANTED) {
-
-            requestPermissions(
-                    new String[]{Manifest.permission.ACCESS_LOCAL_NETWORK},
-                    CODIGO_PERMISO_RED
-            );
-
-            return;
-
-        }
-
-        consultarAlumnos();
-
-    }
 
 
     // ==========================================
@@ -219,7 +202,9 @@ public class ActivityConsultas extends Activity {
             @Override
             public void run() {
 
-                String url = "http://10.0.2.2:81/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_consultas.php";
+                //String url = "http://10.0.2.2:81/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_consultas.php";
+
+                String url = "http://lordjoseluis.atwebpages.com/Practicas_PHP/App_ABCC_Escolares/api_php_mysql/api_mysql_consultas.php";
 
                 String metodo = "GET";
 
